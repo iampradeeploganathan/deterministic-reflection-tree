@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reflection Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .stats {
+            font-size: 22px;
+            text-align: center;
+        }
+
+        .empty {
+            color: #777;
+            text-align: center;
+        }
+
+        .session {
+            border-bottom: 1px solid #e5e5e5;
+            padding: 12px 0;
+        }
+
+        .session:last-child {
+            border-bottom: none;
+        }
+
+        .time {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .path {
+            font-size: 14px;
+            color: #222;
+            margin-bottom: 6px;
+        }
+
+        .summary {
+            font-size: 14px;
+            color: #444;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        canvas {
+            max-height: 400px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Reflection Dashboard</h1>
+
+    <div class="card stats">
+        <strong>Total Sessions:</strong> {{ total }}
+    </div>
+
+    <div class="card">
+        <h3>Answer Distribution</h3>
+
+        {% if labels and values %}
+            <canvas id="chart"></canvas>
+        {% else %}
+            <p class="empty">No data yet. Complete a few reflections first.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>Recent Sessions</h3>
+
+        {% if sessions %}
+            {% for s in sessions|reverse %}
+                <div class="session">
+                    <div class="time">{{ s.timestamp }}</div>
+                    <div class="path"><strong>Path:</strong> {{ s.path }}</div>
+                    <div class="summary"><strong>Summary:</strong> {{ s.summary }}</div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty">No sessions recorded yet.</p>
+        {% endif %}
+    </div>
+
+    <a href="/" class="btn">Back to Reflection</a>
+
+</div>
+
+{{ labels|tojson|safe }}
+{{ values|tojson|safe }}
+
+<script id="chart-data" type="application/json">
+{
+  "labels": {{ labels|tojson|safe }},
+  "values": {{ values|tojson|safe }}
+}
+</script>
+
+<script>
+    const chartDataElement = document.getElementById("chart-data");
+    const chartData = JSON.parse(chartDataElement.textContent);
+
+    if (chartData.labels.length > 0) {
+        const ctx = document.getElementById("chart");
+
+        new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: chartData.labels,
+                datasets: [{
+                    label: "Answer Frequency",
+                    data: chartData.values,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

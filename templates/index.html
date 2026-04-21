@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reflection</title>
+    <style>
+        body { font-family: Arial; background:#f4f6f8; padding:40px; }
+        .card { background:white; padding:25px; border-radius:10px; width:560px; margin:auto; }
+        button { width:100%; padding:12px; margin-top:10px; border:none; border-radius:6px; background:#4CAF50; color:white; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+<h2>Daily Reflection</h2>
+
+<p><b>Progress:</b> {{progress}}%</p>
+<hr>
+
+<!-- ONLY THIS LINE SHOULD SHOW TEXT -->
+<h3 style="line-height:1.6;">{{text}}</h3>
+
+<p style="color:#777;font-size:14px;">
+Answer honestly — there’s no right answer here.
+</p>
+
+{% if node.type == "question" %}
+<form method="POST">
+<input type="hidden" name="current_node_id" value="{{node_id}}">
+<input type="hidden" name="answers_json" value='{{answers_json|safe}}'>
+<input type="hidden" name="state_json" value='{{state_json|safe}}'>
+
+{% for opt in node.options %}
+<button type="submit" name="answer" value="{{opt}}">
+    {{opt}}
+</button>
+{% endfor %}
+</form>
+
+{% elif node.type in ["reflection","bridge","start"] %}
+<form method="POST">
+<input type="hidden" name="current_node_id" value="{{node_id}}">
+<input type="hidden" name="answers_json" value='{{answers_json|safe}}'>
+<input type="hidden" name="state_json" value='{{state_json|safe}}'>
+<button>Continue</button>
+</form>
+
+{% elif node.type == "summary" %}
+<form method="GET">
+<button>Restart</button>
+</form>
+{% endif %}
+
+</div>
+
+</body>
+</html>

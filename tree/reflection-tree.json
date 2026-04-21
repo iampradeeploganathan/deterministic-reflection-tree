@@ -1,0 +1,278 @@
+{
+  "START": {
+    "type": "start",
+    "text": "Think back to a moment today that didn’t go as expected.",
+    "next": "A1_Q1"
+  },
+
+  "A1_Q1": {
+    "type": "question",
+    "text": "In that moment, what happened first inside your head?",
+    "options": [
+      "I moved to what I could do next",
+      "I replayed why it happened",
+      "I tried a different approach immediately",
+      "I paused and waited"
+    ],
+    "next": {
+      "I moved to what I could do next": "A1_D",
+      "I tried a different approach immediately": "A1_D",
+      "I replayed why it happened": "A1_D",
+      "I paused and waited": "A1_D"
+    }
+  },
+
+  "A1_D": {
+    "type": "decision",
+    "rules": [
+      {
+        "if_answer_in": {
+          "node": "A1_Q1",
+          "values": [
+            "I moved to what I could do next",
+            "I tried a different approach immediately"
+          ]
+        },
+        "go_to": "A1_Q2_HIGH"
+      }
+    ],
+    "default_next": "A1_Q2_LOW"
+  },
+
+  "A1_Q2_HIGH": {
+    "type": "question",
+    "text": "What enabled that response?",
+    "options": [
+      "Past experience",
+      "Clarity of next step",
+      "Taking ownership",
+      "Maintaining momentum"
+    ],
+    "next": {
+      "Past experience": "A1_REFLECT_HIGH",
+      "Clarity of next step": "A1_REFLECT_HIGH",
+      "Taking ownership": "A1_REFLECT_HIGH",
+      "Maintaining momentum": "A1_REFLECT_HIGH"
+    }
+  },
+
+  "A1_Q2_LOW": {
+    "type": "question",
+    "text": "What made it difficult to act?",
+    "options": [
+      "Dependency on others",
+      "Too many variables",
+      "Low energy",
+      "Unclear next step"
+    ],
+    "next": {
+      "Dependency on others": "A1_REFLECT_LOW",
+      "Too many variables": "A1_REFLECT_LOW",
+      "Low energy": "A1_REFLECT_LOW",
+      "Unclear next step": "A1_REFLECT_LOW"
+    }
+  },
+
+  "A1_REFLECT_HIGH": {
+    "type": "reflection",
+    "text": "You stayed close to action instead of getting pulled into the situation.",
+    "signal": "axis1:internal",
+    "next": "A1_REFLECT_HIGH_2"
+  },
+
+  "A1_REFLECT_HIGH_2": {
+    "type": "reflection",
+    "text": "That keeps you in a position to influence outcomes.",
+    "signal": "axis1:internal",
+    "next": "BRIDGE_1_2"
+  },
+
+  "A1_REFLECT_LOW": {
+    "type": "reflection",
+    "text": "The situation pulled your attention away from your next move.",
+    "signal": "axis1:external",
+    "next": "A1_REFLECT_LOW_2"
+  },
+
+  "A1_REFLECT_LOW_2": {
+    "type": "reflection",
+    "text": "Even then, small choices are often still available.",
+    "signal": "axis1:external",
+    "next": "BRIDGE_1_2"
+  },
+
+  "BRIDGE_1_2": {
+    "type": "bridge",
+    "text": "Now shift from how you handled it to what you focused on giving.",
+    "next": "A2_Q1"
+  },
+
+  "A2_Q1": {
+    "type": "question",
+    "text": "In that moment, what were you most focused on?",
+    "options": [
+      "Moving things forward",
+      "Supporting others",
+      "Doing what was required",
+      "Being recognized"
+    ],
+    "next": {
+      "Moving things forward": "A2_D",
+      "Supporting others": "A2_D",
+      "Doing what was required": "A2_D",
+      "Being recognized": "A2_D"
+    }
+  },
+
+  "A2_D": {
+    "type": "decision",
+    "rules": [
+      {
+        "if_answer_in": {
+          "node": "A2_Q1",
+          "values": [
+            "Moving things forward",
+            "Supporting others"
+          ]
+        },
+        "go_to": "A2_Q2_HIGH"
+      }
+    ],
+    "default_next": "A2_Q2_LOW"
+  },
+
+  "A2_Q2_HIGH": {
+    "type": "question",
+    "text": "What were you trying to contribute?",
+    "options": [
+      "Clarity",
+      "Support",
+      "Progress",
+      "Stability"
+    ],
+    "next": {
+      "Clarity": "A2_REFLECT_HIGH",
+      "Support": "A2_REFLECT_HIGH",
+      "Progress": "A2_REFLECT_HIGH",
+      "Stability": "A2_REFLECT_HIGH"
+    }
+  },
+
+  "A2_Q2_LOW": {
+    "type": "question",
+    "text": "What mattered most underneath?",
+    "options": [
+      "Recognition",
+      "Fairness",
+      "Support",
+      "Return value"
+    ],
+    "next": {
+      "Recognition": "A2_REFLECT_LOW",
+      "Fairness": "A2_REFLECT_LOW",
+      "Support": "A2_REFLECT_LOW",
+      "Return value": "A2_REFLECT_LOW"
+    }
+  },
+
+  "A2_REFLECT_HIGH": {
+    "type": "reflection",
+    "text": "Your focus stayed on contribution.",
+    "signal": "axis2:contribution",
+    "next": "A2_REFLECT_HIGH_2"
+  },
+
+  "A2_REFLECT_HIGH_2": {
+    "type": "reflection",
+    "text": "That tends to shape how others experience working with you.",
+    "signal": "axis2:contribution",
+    "next": "BRIDGE_2_3"
+  },
+
+  "A2_REFLECT_LOW": {
+    "type": "reflection",
+    "text": "Your attention stayed on what wasn’t coming back.",
+    "signal": "axis2:entitlement",
+    "next": "A2_REFLECT_LOW_2"
+  },
+
+  "A2_REFLECT_LOW_2": {
+    "type": "reflection",
+    "text": "That can turn the day into a transaction.",
+    "signal": "axis2:entitlement",
+    "next": "BRIDGE_2_3"
+  },
+
+  "BRIDGE_2_3": {
+    "type": "bridge",
+    "text": "Now widen the view beyond yourself.",
+    "next": "A3_Q1"
+  },
+
+  "A3_Q1": {
+    "type": "question",
+    "text": "Who was in your mental frame?",
+    "options": [
+      "Just me",
+      "My team",
+      "A specific person",
+      "The broader outcome"
+    ],
+    "next": {
+      "Just me": "A3_Q2",
+      "My team": "A3_Q2",
+      "A specific person": "A3_Q2",
+      "The broader outcome": "A3_Q2"
+    }
+  },
+
+  "A3_Q2": {
+    "type": "question",
+    "text": "Where did your concern stay?",
+    "options": [
+      "My situation",
+      "Team outcomes",
+      "Helping others",
+      "Wider impact"
+    ],
+    "next": {
+      "My situation": "A3_REFLECT_NARROW",
+      "Team outcomes": "A3_REFLECT_WIDE",
+      "Helping others": "A3_REFLECT_WIDE",
+      "Wider impact": "A3_REFLECT_WIDE"
+    }
+  },
+
+  "A3_REFLECT_WIDE": {
+    "type": "reflection",
+    "text": "Your attention extended beyond yourself.",
+    "signal": "axis3:wide",
+    "next": "A3_REFLECT_WIDE_2"
+  },
+
+  "A3_REFLECT_WIDE_2": {
+    "type": "reflection",
+    "text": "That often reduces pressure while increasing impact.",
+    "signal": "axis3:wide",
+    "next": "SUMMARY"
+  },
+
+  "A3_REFLECT_NARROW": {
+    "type": "reflection",
+    "text": "Your attention stayed on your own situation.",
+    "signal": "axis3:narrow",
+    "next": "A3_REFLECT_NARROW_2"
+  },
+
+  "A3_REFLECT_NARROW_2": {
+    "type": "reflection",
+    "text": "That can intensify how the day feels.",
+    "signal": "axis3:narrow",
+    "next": "SUMMARY"
+  },
+
+  "SUMMARY": {
+    "type": "summary",
+    "text": ""
+  }
+}
